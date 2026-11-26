@@ -128,19 +128,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get serverBrowseModels => 'Choose model';
 
   @override
-  String get serverRegenerateTokenTitle => 'Regenerate token?';
-
-  @override
-  String get serverRegenerateTokenBody =>
-      'LAN devices will need the new token.';
-
-  @override
-  String get serverRegenerate => 'Regenerate';
-
-  @override
-  String get serverTokenRegenerated => 'Token regenerated';
-
-  @override
   String get serverLanShareTitle => 'Share on LAN';
 
   @override
@@ -151,6 +138,86 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get serverCopyLanUrlTooltip => 'Copy LAN URL';
+
+  @override
+  String get serverTunnelTitle => 'Public URL';
+
+  @override
+  String get serverTunnelOffSubtitle =>
+      'Temporary link via a free Cloudflare tunnel';
+
+  @override
+  String get serverTunnelOnSubtitle =>
+      'Anyone with this URL and a token can connect';
+
+  @override
+  String get serverTunnelStartingServer =>
+      'Starting the server for your public URL…';
+
+  @override
+  String get serverTunnelRotate => 'Rotate URL';
+
+  @override
+  String get serverTunnelBeta => 'Beta';
+
+  @override
+  String get serverTunnelPrivacyTitle => 'Before you turn this on';
+
+  @override
+  String get serverTunnelPrivacyBody =>
+      'Requests to your public URL, and the model\'s replies, pass through Cloudflare\'s servers, and Cloudflare can read them. Apps on this phone and devices on your Wi-Fi still talk to Thinai directly.';
+
+  @override
+  String get serverTunnelPrivacyConfirm => 'Turn on';
+
+  @override
+  String get serverTunnelDropped =>
+      'Public URL stopped. Turn it on again for a new link.';
+
+  @override
+  String serverTunnelFailed(String error) {
+    return 'Tunnel failed: $error';
+  }
+
+  @override
+  String get serverTokensTitle => 'API tokens';
+
+  @override
+  String get serverTokensSubtitle =>
+      'Clients on the LAN or public URL need one';
+
+  @override
+  String get serverTokensEmpty =>
+      'No tokens yet. One is created when you share.';
+
+  @override
+  String get serverTokenNew => 'New token';
+
+  @override
+  String get serverTokenNameLabel => 'Name, e.g. Laptop';
+
+  @override
+  String get serverTokenCreate => 'Create';
+
+  @override
+  String serverTokenCreatedOn(String date) {
+    return 'Created $date';
+  }
+
+  @override
+  String serverTokenDeleteTitle(String name) {
+    return 'Delete \"$name\"?';
+  }
+
+  @override
+  String get serverTokenDeleteBody =>
+      'Clients using this token lose access at once.';
+
+  @override
+  String get serverTokenDelete => 'Delete';
+
+  @override
+  String get serverTokenCopyTooltip => 'Copy token';
 
   @override
   String get serverDevQuickStartTitle => 'Quick start';
@@ -1908,6 +1975,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get modelsModelDetails => 'Model details';
 
   @override
+  String get modelsUseInChat => 'Use in chat';
+
+  @override
   String modelsDimensions(String count) {
     return '$count dims';
   }
@@ -2348,4 +2418,128 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get modelsTopPicks => 'Top picks';
+
+  @override
+  String get tamilEvalTitle => 'Tamil eval';
+
+  @override
+  String get tamilEvalTooltip => 'Tamil eval';
+
+  @override
+  String get tamilEvalRun => 'Start Tamil eval';
+
+  @override
+  String get tamilEvalRunAgain => 'Run again';
+
+  @override
+  String get tamilEvalRunning => 'Running…';
+
+  @override
+  String get tamilEvalStop => 'Stop';
+
+  @override
+  String get tamilEvalScore => 'Tamil score';
+
+  @override
+  String get tamilEvalQuestions => 'questions';
+
+  @override
+  String tamilEvalProgress(int done, int total) {
+    return '$done of $total';
+  }
+
+  @override
+  String tamilEvalTimeLeft(String time) {
+    return 'about $time left';
+  }
+
+  @override
+  String get tamilEvalEstimating => 'Estimating time…';
+
+  @override
+  String get tamilEvalLoading => 'Loading model…';
+
+  @override
+  String tamilEvalIntro(int count) {
+    return '$count short questions on reading, grammar, writing and translation. Takes a few minutes.';
+  }
+
+  @override
+  String get tamilEvalNotRun => 'Not tested yet';
+
+  @override
+  String tamilEvalLastRun(String time) {
+    return 'Took $time';
+  }
+
+  @override
+  String get tamilEvalSkills => 'Skills';
+
+  @override
+  String get tamilEvalOnThisPhone => 'Tested on this phone';
+
+  @override
+  String get tamilEvalStopped => 'Stopped. Nothing was saved.';
+
+  @override
+  String tamilEvalFailed(String error) {
+    return 'The eval stopped: $error';
+  }
+
+  @override
+  String tamilEvalCorrect(int correct, int total) {
+    return '$correct of $total right';
+  }
+
+  @override
+  String get tamilEvalReply => 'Reply';
+
+  @override
+  String get tamilEvalExpected => 'Expected';
+
+  @override
+  String get tamilEvalNoReply => 'No reply';
+
+  @override
+  String get tamilEvalLiveReply => 'Live reply';
+
+  @override
+  String get tamilEvalFootnote =>
+      'Guessing scores 0. Scores on small sets vary, so treat gaps under 10 points as a tie.';
+
+  @override
+  String get tamilEvalVerdictNone => 'Little Tamil';
+
+  @override
+  String get tamilEvalVerdictBasic => 'Basic';
+
+  @override
+  String get tamilEvalVerdictFair => 'Fair';
+
+  @override
+  String get tamilEvalVerdictStrong => 'Strong';
+
+  @override
+  String get tamilEvalLeaveTitle => 'Stop the Tamil eval?';
+
+  @override
+  String get tamilEvalLeaveBody =>
+      'Leaving now stops the run, and nothing is saved.';
+
+  @override
+  String get tamilEvalLeaveStay => 'Keep running';
+
+  @override
+  String get tamilEvalLeaveStop => 'Stop and leave';
+
+  @override
+  String get tamilEvalEmptyTitle => 'No models to test';
+
+  @override
+  String get tamilEvalEmptyBody => 'Download a model to test its Tamil.';
+
+  @override
+  String tamilEvalRules(String rules) {
+    return 'Rules: $rules';
+  }
 }

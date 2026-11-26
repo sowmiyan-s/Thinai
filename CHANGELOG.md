@@ -7,6 +7,59 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+## [2.6.2]
+
+### Added
+- Tap any model in the catalog to open its details in a bottom sheet that opens half-way and drags up or down. Installed models get Use in chat and Delete model, and deleting always asks first (#94, #95).
+
+### Fixed
+- The details sheet shows the model's live download state: progress and Pause while downloading, Resume when paused, instead of a Download button that restarted the download from zero (#95).
+
+## [2.6.1]
+
+### Fixed
+- Running a model rated "Tight fit" could make the phone thrash, close other apps and then close Thinai. The context window is now sized at load time against the memory actually free, counting the model's weights, its context cache and llama.cpp's working buffers; on a tight phone a smaller window is picked automatically (#91).
+- Switching models kept the old one in memory for up to two and a half minutes. It is now unloaded the moment you switch, and a new model never loads beside an idle one (#91).
+
+## [2.6.0]
+
+### Added
+- Public URL (Beta): a temporary `https://…trycloudflare.com` link to the local API through a free Cloudflare quick tunnel, with Rotate URL. The first turn-on warns that requests and replies pass through Cloudflare. Shown on arm64 phones, where the bundled cloudflared (Apache-2.0) runs (#71, #72).
+- Named API tokens: create one per client and delete it to cut that client off at once, without a restart. LAN and the public URL always need one; the old single LAN token carries over as "Default" (#72).
+- `GET /healthz` for uptime checks; it needs no token and returns no data (#72).
+
+### Fixed
+- LAN clients got 401 on every request: the Server page never showed the token on a fresh install, and every example sent the placeholder key "thinai". The VS Code, Python, cURL and endpoint examples now carry the real token, masked on screen and copied in full; the Ollama tab says `OLLAMA_HOST` alone cannot authenticate (#86).
+- The API accepts the `Bearer` scheme in any case, compares tokens in constant time, and answers a missing or wrong key with `WWW-Authenticate` and a message that says where the token is, in the OpenAI or Ollama error shape (#86).
+- Deleting the last API token while sharing no longer locks every client out until a restart: a new token replaces it at once.
+- The whole Share on LAN row toggles it, like Public URL, not just the switch.
+
+### Changed
+- Dependencies: file_picker 13.3.0, share_plus 13, package_info_plus 10, in_app_update 5.0.0, plus patch updates (#81, #82, #83, #85).
+- Groundwork for MCP tools: an MCP client that connects to a server over Streamable HTTP, lists its tools and calls them. Nothing in the app uses it yet (#15, #40).
+
+## [2.5.0]
+
+### Added
+- Search Hugging Face from the Models page and install any public single-file GGUF. Repo pages show the licence, context length, quantisation, size and RAM fit for each file; downloads are pinned to the listed commit. The app goes online only while you search or open a repo (#58).
+- Downloads resume where they stopped after a pause, a lost connection or the app closing, using HTTP Range with If-Range on the ETag. Cancel is now Pause; the Model Manager lists paused downloads with Resume and Discard (#62).
+- Thinai in English and Tamil: every screen is translated, with a language picker and a glossary in Settings → Appearance. In Tamil, the model answers in Tamil (#67).
+- Tamil eval: Models → த runs 60 short Tamil questions on the selected model and gives a Tamil score from 0 to 100, with Understanding, Expression and Knowledge scores and every reply behind them. A full run of LFM2.5-350M on a mid-range phone takes about 2.5 minutes. The latest score shows on the model's card. The dataset and scorers live in the [`thinai_tamil_evals`](https://github.com/Abhinivesh2729/thinai-tamil-evals) library (#3).
+- The API server takes a GBNF `grammar` on `/v1/chat/completions`, like llama-server.
+
+### Changed
+- LFM2.5 350M is the featured model on the Models page.
+- Dependencies: dio 5.11.1, flutter_foreground_task 11.0.3, permission_handler 13.0.2, cupertino_icons 2.0.0, plus patch updates (#64).
+- Test coverage raised from 41% to 77%; the CI coverage gate is now 50%.
+- Faster launch: no fixed 2.8 s splash wait, and the Android 12+ system splash shows the logo (#73).
+
+### Fixed
+- Qwen3.5 GGUFs re-converted with an MTP block failed to load (#60).
+- The Server tab shows the saved port before the server starts (#41).
+- The LAN switch is visible in dark theme (#54).
+- A long goal name no longer pushes the Reset button off the Models filter row.
+- Chats, attachments and API requests got a quarter of the context window set in the app; each request now gets all of it. The Ollama routes report a native failure as an error instead of a 200 reply (#75).
+
 ## [2.4.0]
 
 ### Added
